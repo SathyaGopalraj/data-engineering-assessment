@@ -1,0 +1,16 @@
+services:
+  airflow-webserver:
+    environment:
+      _PIP_ADDITIONAL_REQUIREMENTS: "numpy==1.24.4 pandas==2.0.3"
+    volumes:
+      - ./solutions/submissions/sathya.gopalraj/03_big_data/airflow_dag.py:/opt/airflow/dags/presight_etl_pipeline.py:ro
+      - ./:/opt/airflow/repo
+      - ./starter_files:/opt/airflow/starter_files:ro
+
+  airflow-scheduler:
+    environment:
+      _PIP_ADDITIONAL_REQUIREMENTS: "numpy==1.24.4 pandas==2.0.3"
+    volumes:
+      - ./solutions/submissions/sathya.gopalraj/03_big_data/airflow_dag.py:/opt/airflow/dags/presight_etl_pipeline.py:ro
+      - ./:/opt/airflow/repo
+      - ./starter_files:/opt/airflow/starter_files:ro

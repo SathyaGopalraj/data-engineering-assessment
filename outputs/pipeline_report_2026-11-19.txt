@@ -1,0 +1,115 @@
+DAG: presight_etl_pipeline
+Run date: 2026-11-19T02:00:00+00:00
+Report generated at: 2026-11-20T17:40:28.753505+00:00
+Execution time (seconds): 101.96
+
+Raw vs. clean row counts:
+projects: 500 -> 500
+employees: 1000 -> 1000
+transactions: 50000 -> 50000
+
+Data quality results:
+{
+  "employees": {
+    "checks_failed": 0,
+    "checks_passed": 2,
+    "checks_run": 2,
+    "dataset_name": "employees",
+    "results": {
+      "completeness": {
+        "details": {
+          "department": 1.0,
+          "email": 0.99,
+          "employee_id": 1.0,
+          "full_name": 1.0,
+          "hire_date": 1.0,
+          "level": 1.0,
+          "manager_id": 1.0,
+          "region": 1.0,
+          "role": 1.0,
+          "salary": 1.0,
+          "status": 1.0,
+          "years_experience": 1.0
+        },
+        "failed_columns": [],
+        "status": "PASS"
+      },
+      "uniqueness": {
+        "details": "employee_id: 1000 unique / 1000 total; 0 duplicates",
+        "status": "PASS"
+      }
+    }
+  },
+  "projects": {
+    "checks_failed": 0,
+    "checks_passed": 2,
+    "checks_run": 2,
+    "dataset_name": "projects",
+    "results": {
+      "completeness": {
+        "details": {
+          "actual_cost": 1.0,
+          "budget": 1.0,
+          "department": 1.0,
+          "end_date": 0.428,
+          "priority": 1.0,
+          "project_id": 1.0,
+          "project_manager_id": 1.0,
+          "project_name": 1.0,
+          "region": 1.0,
+          "start_date": 0.87,
+          "status": 1.0
+        },
+        "failed_columns": [],
+        "status": "PASS"
+      },
+      "uniqueness": {
+        "details": "project_id: 500 unique / 500 total; 0 duplicates",
+        "status": "PASS"
+      }
+    }
+  },
+  "transactions": {
+    "checks_failed": 0,
+    "checks_passed": 3,
+    "checks_run": 3,
+    "dataset_name": "transactions",
+    "results": {
+      "completeness": {
+        "details": {
+          "amount": 0.9852,
+          "approved_by": 0.95112,
+          "category": 1.0,
+          "currency": 1.0,
+          "invoice_ref": 1.0,
+          "notes": 0.78498,
+          "payment_status": 1.0,
+          "project_id": 1.0,
+          "transaction_date": 1.0,
+          "transaction_id": 1.0,
+          "vendor_id": 1.0,
+          "vendor_name": 1.0
+        },
+        "failed_columns": [],
+        "status": "PASS"
+      },
+      "referential_integrity": {
+        "details": {
+          "unmatched_approver_ids": 0,
+          "unmatched_project_ids": 0
+        },
+        "status": "PASS"
+      },
+      "uniqueness": {
+        "details": "transaction_id: 50000 unique / 50000 total; 0 duplicates",
+        "status": "PASS"
+      }
+    }
+  }
+}
+
+Files written:
+- /opt/airflow/repo/outputs/projects_clean.csv
+- /opt/airflow/repo/outputs/employees_clean.csv
+- /opt/airflow/repo/outputs/transactions_clean.csv
+- /opt/airflow/repo/outputs/employees_quality_summary.csv

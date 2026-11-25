@@ -1,0 +1,16 @@
+Run timestamp: 2026-11-23T07:07:17+00:00
+
+Row counts (before -> after):
+Projects: 500 -> 500
+Employees: 1000 -> 1000
+Transactions: 50000 -> 50000
+
+Data quality decisions:
+Missing transaction amounts: 740; amount_aed set to 0.0 and flagged.
+Invalid transaction amounts: 0; amount_aed set to 0.0 and flagged.
+Missing approver IDs: 2444; retained as null with is_approved=False.
+Unmatched nonblank approver IDs: 0; approver_full_name left null and flagged.
+Unmatched project IDs: 0; project enrichment fields left null and flagged.
+Missing or invalid transaction dates: 0; date retained as null and flagged.
+
+Pipeline execution time: 21.35 seconds

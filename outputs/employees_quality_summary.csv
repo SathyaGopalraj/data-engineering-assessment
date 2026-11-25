@@ -1,0 +1,16 @@
+issue_type,rows_detected,rows_changed,action
+missing_email,10,10,Assigned unique reserved .invalid placeholder
+invalid_email,0,0,Assigned unique reserved .invalid placeholder
+missing_hire_date,0,0,Set to null; request source correction
+unparseable_hire_date,8,8,Set to null; request source correction
+implausible_hire_date,0,0,Set to null; request source correction
+negative_years_experience,5,5,Set negative value to 0
+missing_years_experience,0,0,Left null for source correction
+unparseable_years_experience,0,0,Set to null for review
+years_experience_over_50,0,0,Set to null for review
+missing_salary,0,0,Left null for source correction
+unparseable_salary,0,0,Set to null for review
+nonpositive_salary,0,0,Set to null for review
+salary_level_iqr_outlier,3,0,Preserved source salary and flagged for HR review
+self_referencing_manager,1,1,Cleared invalid self-reference
+status_conflict,0,0,No status changes made; none supported by available fields

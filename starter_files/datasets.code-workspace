@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../datasets"
+		},
+		{
+			"path": "../docs"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../tasks"
+		}
+	]
+}
